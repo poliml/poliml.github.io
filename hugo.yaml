@@ -1,0 +1,97 @@
+# =============================================================
+#  Configuração principal do site (Hugo)
+#  Dica: depois de editar, rode `hugo server` e veja o resultado
+#  em http://localhost:1313
+# =============================================================
+
+# Endereço do site. (No deploy pelo GitHub Actions o endereço é
+#  preenchido sozinho; isto só importa para builds locais.)
+baseURL: "https://poliml.github.io/"
+title: "Lucas · study notes"
+locale: "en-US"
+theme: "neopost"
+titleCaseStyle: "none"   # não força Maiúsculas Em Todas As Palavras nos títulos
+
+# Seções que aparecem na página inicial (as mais recentes primeiro)
+params:
+  author: "lucas"
+  mainSections: ["notes", "articles", "projects"]
+
+  # Cores do tema neopost: light-blue, dark-blue, light-green,
+  # light-yellow, light-pink, light-purple ou um tema seu em
+  # data/custom_themes.yaml (veja o "estudos" lá).
+  theme: "estudos"
+  favicon: "/favicon.svg"
+  posts-per-page: 6
+  toc-auto-numbering: true
+
+  sidebar:
+    tags:
+      enable: true
+      limit: 8
+      more-text: "see all tags..."
+
+  # Textos usados pelo tema
+  read-more:
+    length-limit: 200
+    text:
+      more: "read more"
+      less: "read less"
+
+# Menu do topo (aparece em todas as páginas)
+menus:
+  main:
+    - name: "Home"
+      pageRef: "/"
+      weight: 1
+    - name: "Notes"
+      pageRef: "/notes"
+      weight: 2
+    - name: "Articles"
+      pageRef: "/articles"
+      weight: 3
+    - name: "Projects"
+      pageRef: "/projects"
+      weight: 4
+    - name: "Tags"
+      pageRef: "/tags"
+      weight: 5
+    - name: "About"
+      pageRef: "/about"
+      weight: 6
+
+taxonomies:
+  tag: "tags"
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true   # o tema usa comentários HTML como <!--more-->
+    extensions:
+      # Matemática: $...$ (na linha) e $$...$$ (em bloco), renderizada com KaTeX
+      passthrough:
+        enable: true
+        delimiters:
+          inline:
+            - ['$', '$']
+            - ['\(', '\)']
+          block:
+            - ['$$', '$$']
+            - ['\[', '\]']
+  # Destaque de código (Chroma, embutido no Hugo, sem JavaScript)
+  highlight:
+    style: "github"
+    lineNos: false
+    tabWidth: 4
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+
+# Feed RSS para quem quiser acompanhar
+outputs:
+  home: ["html", "rss"]
+  section: ["html", "rss"]
+
+caches:
+  images:
+    dir: ":cacheDir/images"

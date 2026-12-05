@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article style="padding-left: 2rem;">
+    <h2>tag: {{ .Title }}</h2>
+    <ul>
+        {{ range .Pages }}
+        <li class="tag-item">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a> <small>({{ .CurrentSection.Title }} · {{ .Date.Format "Jan 2, 2006" }})</small>
+            <p>› {{ .Summary | plainify | truncate 200 }}</p>
+        </li>
+        {{ end }}
+    </ul>
+    <p style="margin-top: 2.5rem;"><a href="{{ "tags/" | relLangURL }}">all tags</a></p>
+</article>
+{{ end }}

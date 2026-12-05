@@ -1,0 +1,29 @@
+{{- /* Sobrescreve o baseof do neopost: idioma, link canônico correto,
+       menu no topo, KaTeX (matemática) e estilos extras. */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en-US" }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{ with site.Params.favicon }}<link rel="icon" href="{{ strings.TrimPrefix "/" . | relURL }}">{{ end }}
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}">
+    {{ with .Params.tags }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+    <meta name="robots" content="index, follow">
+    {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+    {{ partial "style.html" . }}
+    {{ partial "estilo-extra.html" . }}
+    {{ partial "katex.html" . }}
+</head>
+<body>
+    <header><h1 id="titulo-site"><a href="{{ "" | relLangURL }}">{{ site.Title }}</a></h1></header>
+    {{ partial "menu.html" . }}
+<main>
+    {{ block "main" . }}{{ end }}
+</main>
+    <footer class="rodape">
+        <p>© {{ now.Year }} {{ site.Params.author }} · built with <a href="https://gohugo.io">Hugo</a> and the <a href="https://github.com/salatine/neopost">neopost</a> theme · <a href="{{ "index.xml" | relLangURL }}">RSS</a></p>
+    </footer>
+</body>
+</html>

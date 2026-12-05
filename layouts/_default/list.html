@@ -1,0 +1,17 @@
+{{- /* Listas de seção (/notas, /artigos, /projetos). O neopost deixa este
+       arquivo vazio, então criamos o nosso. */ -}}
+{{ define "main" }}
+<div class="lista">
+    <article class="intro-secao">
+        <h2>{{ .Title }}</h2>
+        {{ .Content }}
+    </article>
+    {{ $pager := .Paginate .Pages ((index site.Params "posts-per-page") | default 5) }}
+    {{ range $pager.Pages }}
+        {{ partial "cartao-post.html" . }}
+    {{ else }}
+        <article><p>Nothing in this section yet.</p></article>
+    {{ end }}
+    {{ partial "paginacao.html" . }}
+</div>
+{{ end }}

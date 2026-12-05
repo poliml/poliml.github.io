@@ -1,0 +1,55 @@
+{{- /* Página de um texto. Baseado no single.html do neopost, com rótulos
+       em português e informações extras para projetos. */ -}}
+{{ define "main" }}
+{{ $temSecao := in site.Params.mainSections .Section }}
+<div id="single-post">
+    {{- if index .Params "table-of-contents" }}
+    <aside class="table-of-contents sidebar">{{ partial "toc.html" . }}</aside>
+    {{ end }}
+
+    <article>
+        {{- if index .Params "table-of-contents" }}
+        <div id="post-toc-mobile">
+            <button id="post-toc-btn" class="dropbox-btn" onclick="toggleDropbox('post-toc')" aria-label="table of contents">☰</button>
+            <div id="post-toc" class="dropbox-content table-of-contents float">{{ partial "toc.html" . }}</div>
+        </div>
+        {{ end }}
+        <h2>{{ .Title }}</h2>
+        {{ if $temSecao }}{{ partial "meta-post.html" . }}{{ end }}
+
+        {{ if eq .Section "projects" }}
+        <ul class="ficha-projeto">
+            {{ with .Params.stack }}<li><b>Stack:</b> {{ delimit . ", " }}</li>{{ end }}
+            {{ with .Params.repo }}<li><b>Code:</b> <a href="{{ . }}">{{ . }}</a></li>{{ end }}
+            {{ with .Params.demo }}<li><b>Demo:</b> <a href="{{ . }}">{{ . }}</a></li>{{ end }}
+        </ul>
+        {{ end }}
+
+        <div class="auto-numbering conteudo" id="full-content">{{ .Content }}</div>
+
+        {{ if and $temSecao (ne .Lastmod .Date) }}
+        <p class="atualizado">Last updated {{ .Lastmod.Format "Jan 2, 2006" }}</p>
+        {{ end }}
+
+        {{ if $temSecao }}
+        {{ with .Site.RegularPages.Related . | first 3 }}
+        <section class="relacionados">
+            <h4>See also</h4>
+            <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <small>({{ .CurrentSection.Title }})</small></li>{{ end }}</ul>
+        </section>
+        {{ end }}
+        {{ end }}
+    </article>
+    <script>
+    window.addEventListener('click', e => {
+        const caixas = document.getElementsByClassName("dropbox-content");
+        const botoes = document.getElementsByClassName("dropbox-btn");
+        if (botoes.namedItem(e.target.id) != null) return;
+        if (caixas.namedItem(e.target.id) == null) {
+            for (let i = 0; i < caixas.length; i++) caixas[i].removeAttribute("visible");
+        }
+    }, true);
+    function toggleDropbox(id) { document.getElementById(id).toggleAttribute("visible"); }
+    </script>
+</div>
+{{ end }}

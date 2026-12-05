@@ -1,0 +1,66 @@
+{{- /* Estilos extras, por cima dos do neopost. Usam as mesmas variáveis de cor
+       do tema, então mudar params.theme muda tudo junto. */ -}}
+<style>
+/* menu do topo */
+nav.menu-topo { margin: .8em auto 1.2em; max-width: 960px; }
+nav.menu-topo ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5em; list-style: none; margin: 0; padding: 0; }
+nav.menu-topo li { list-style: none; }
+nav.menu-topo a {
+    display: inline-block; font-weight: bold; text-decoration: none;
+    background-color: var(--bg-color2); color: var(--link-color);
+    border: 4px double var(--outline-color); padding: .35em 1.2em;
+}
+nav.menu-topo a:hover, nav.menu-topo a.ativo { color: var(--accent-color); background-color: var(--select-color); }
+
+/* listas de seção */
+.lista { max-width: 48rem; margin: auto; }
+#content > main { flex: 1; min-width: 0; }
+
+/* selos de seção e status */
+.meta-post { margin: .3em 0; font-size: .92em; }
+.selo {
+    display: inline-block; padding: .05em .6em; margin-right: .3em; border-radius: 1em;
+    font-size: .85em; font-weight: bold; text-decoration: none;
+    background: var(--bg-color); color: var(--special-text-color); border: 1px solid var(--outline-color);
+}
+.selo-status { background: var(--select-color); color: var(--text-color); }
+.cartao h2 { margin-bottom: .2em; }
+.resumo p { margin: .6em 0; }
+
+/* ficha de projeto */
+ul.ficha-projeto { background: var(--bg-color); padding: .6em 1em .6em 2em; border-radius: .3em; }
+
+/* conteúdo dos textos */
+.conteudo { line-height: 1.6; font-size: 15px; }
+.conteudo h2, .conteudo h3 { color: var(--special-text-color); margin-top: 1.6em; }
+.conteudo blockquote { border-left: 4px solid var(--outline-color); margin: 1em 0; padding: .2em 1em; background: var(--bg-color); }
+.conteudo table { border-collapse: collapse; margin: 1em 0; display: block; overflow-x: auto; }
+.conteudo th, .conteudo td { border: 1px solid var(--outline-color); padding: .3em .7em; }
+.conteudo th { background: var(--bg-color); }
+.conteudo img { max-width: 100%; }
+
+/* código: o tema define a borda do <pre>; aqui ajustamos o resto */
+pre, pre *, code, code * { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-size: 13px; }
+:not(pre) > code { background: var(--bg-color); padding: .1em .35em; border-radius: .3em; }
+.highlight pre { line-height: 1.45; }
+
+/* matemática: fórmulas grandes rolam em vez de quebrar o layout */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .3em 0; }
+.katex, .katex * { font-family: KaTeX_Main, "Times New Roman", serif; }
+
+.atualizado { font-size: .85em; color: var(--special-text-color); margin-top: 2em; }
+.relacionados { margin-top: 2em; border-top: 4px double var(--outline-color); }
+
+footer.rodape { text-align: center; font-size: 12px; padding: 1em; }
+footer.rodape p { background: var(--bg-color2); display: inline-block; padding: .3em 1em; border-radius: 1em; }
+</style>
+<style>
+/* barra lateral da página inicial com largura fixa no computador */
+@media only screen and (min-width: 801px) {
+    #sidebar { flex: 0 0 320px; max-width: 320px; }
+}
+</style>
+<style>
+/* listas de tarefas (- [ ] item) sem o marcador extra */
+li:has(> input[type="checkbox"]) { list-style: none; }
+</style>

@@ -1,0 +1,9 @@
+# Arquivos gerados pelo Hugo (não vão para o Git)
+/public/
+/resources/_gen/
+.hugo_build.lock
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

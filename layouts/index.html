@@ -1,0 +1,67 @@
+{{- /* Página inicial: barra lateral do neopost + boas-vindas + textos
+       mais recentes de todas as seções em params.mainSections. */ -}}
+{{ define "main" }}
+<div id="content">
+    <aside id="sidebar">
+        {{ $side := site.GetPage "/sidebar" }}
+        {{ with $side }}{{ with index .Params "icon-path" }}
+        <div id="avatar"><img class="flower" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="profile photo"></div>
+        {{ end }}{{ end }}
+
+        {{ with site.GetPage "/sidebar/bio" }}<div id="bio">{{ .Content }}</div>{{ end }}
+
+        {{ with site.GetPage "/sidebar/basic-info" }}<div class="small-box">{{ .Content }}</div>{{ end }}
+
+        {{ if site.Params.sidebar.tags.enable }}
+        {{ $limite := site.Params.sidebar.tags.limit | default 5 }}
+        {{ $tags := site.Taxonomies.tags.ByCount }}
+        {{ with $tags }}
+        <div class="tags"><p class="tags">Tags</p></div>
+        <ul class="tags">
+            {{ range first $limite $tags }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <small>({{ .Count }})</small></li>{{ end }}
+        </ul>
+        {{ if gt (len $tags) $limite }}
+        <div class="tags"><a href="{{ "tags/" | relLangURL }}"><b>{{ (index site.Params.sidebar.tags "more-text") | default "more tags..." }}</b></a></div>
+        {{ end }}
+        {{ end }}
+        {{ end }}
+
+        <nav class="links">
+            <ul>
+            {{ with $side }}{{ range .Params.links }}
+                <li><a href="{{ if hasPrefix .link "/" }}{{ strings.TrimPrefix "/" .link | relURL }}{{ else }}{{ .link }}{{ end }}" rel="me noopener" target="_blank">{{ .name }}</a></li>
+            {{ end }}{{ end }}
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        {{ with site.GetPage "/welcome-header" }}
+        <article id="top" class="clearfix">
+            <section>
+            {{ with .Params.image }}<div class="img-right"><img src="{{ strings.TrimPrefix "/" . | relURL }}" alt=""></div>{{ end }}
+            <div>
+                <h1>{{ .Title }}</h1>
+                {{ range .Params.intro }}<p>{{ . | markdownify }}</p>{{ end }}
+            </div>
+            </section>
+            {{ with .Params.list }}
+            <section>
+                <h4>{{ .name }}</h4>
+                <ul>{{ range .items }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+            </section>
+            {{ end }}
+        </article>
+        {{ end }}
+
+        {{ $paginas := where site.RegularPages "Section" "in" site.Params.mainSections }}
+        {{ $pager := .Paginate $paginas ((index site.Params "posts-per-page") | default 5) }}
+        {{ range $pager.Pages }}
+            {{ partial "cartao-post.html" . }}
+        {{ else }}
+            <article><p>Nothing published yet. Stay tuned!</p></article>
+        {{ end }}
+        {{ partial "paginacao.html" . }}
+    </main>
+</div>
+{{ end }}

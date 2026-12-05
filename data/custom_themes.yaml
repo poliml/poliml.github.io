@@ -1,0 +1,18 @@
+# Temas de cor próprios. Escolha um em hugo.yaml > params.theme
+# Copie um bloco, mude o "name" e as cores, e pronto.
+- name: "estudos"
+  site-bg: "/white-flowertile.png"
+  accent-color: "#e8590c"
+  select-color: "#ffe8cc"
+  link-color: "#1864ab"
+  bg-color: "#e7f0f7"
+  text-color: "#1f2933"
+  bg2-color: "#ffffff"
+  border-color: "#1c3d5a"
+  post-shadow-color: "#1c3d5a40"
+  special-text-color: "#1c3d5a"
+  post-header-color: "white"
+  post-outline-color: "#4f7fa8"
+  post-outline-color2: "#e7f0f7"
+  list-style:
+    type: "› "

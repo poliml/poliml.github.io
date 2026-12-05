@@ -1,0 +1,7 @@
+{{- /* Resumo de um texto, usado na página inicial e nas listas de seção. */ -}}
+<article class="cartao">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ partial "meta-post.html" . }}
+    <div class="resumo">{{ with .Description }}<p>{{ . }}</p>{{ else }}{{ .Summary }}{{ end }}</div>
+    <p><a class="read-more-btn" href="{{ .RelPermalink }}">read more →</a></p>
+</article>

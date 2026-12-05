@@ -1,0 +1,8 @@
+<nav class="menu-topo" aria-label="Main menu">
+    <ul>
+    {{- $atual := . }}
+    {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}"{{ if or ($atual.IsMenuCurrent "main" .) ($atual.HasMenuCurrent "main" .) }} aria-current="page" class="ativo"{{ end }}>{{ .Name }}</a></li>
+    {{- end }}
+    </ul>
+</nav>

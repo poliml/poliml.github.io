@@ -1,0 +1,9 @@
+{{- /* Converte $...$ e $$...$$ em HTML do KaTeX durante o build. */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- errorf "Erro ao renderizar a fórmula %q em %s: %s" $.Inner $.Position . }}
+  {{- else }}
+    {{- .Value }}
+  {{- end }}
+{{- end -}}

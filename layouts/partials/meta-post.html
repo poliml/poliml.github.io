@@ -1,0 +1,15 @@
+{{- /* Cabeçalho de um texto: seção, tags, autor, data e tempo de leitura. */ -}}
+{{- $p := . }}
+<div class="meta-post">
+    <a class="selo selo-{{ $p.Section }}" href="{{ $p.CurrentSection.RelPermalink }}">{{ $p.CurrentSection.Title }}</a>
+    {{- with $p.Params.status }} <span class="selo selo-status">{{ . }}</span>{{ end }}
+    {{- with $p.Params.tags }}
+    <span class="tags-post">tags:
+        {{- range $i, $t := . }}{{ if $i }},{{ end }} <a href="{{ (printf "tags/%s/" ($t | urlize)) | relLangURL }}">{{ $t }}</a>{{ end }}
+    </span>
+    {{- end }}
+</div>
+<div class="post-header">
+    @{{ $p.Params.author | default site.Params.author }}
+    <span class="timestamp">{{ $p.Date.Format "Jan 2, 2006" }} · {{ $p.ReadingTime }} min read</span>
+</div>
