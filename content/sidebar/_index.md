@@ -1,7 +1,7 @@
 ---
 # Barra lateral da página inicial (não vira página própria)
 headless: true
-# Sua foto: coloque em static/ (ex.: static/eu.jpg) e troque abaixo
+# Imagem do perfil (ilustração em static/avatar.svg). Para trocar, coloque o arquivo em static/ e mude abaixo
 icon-path: "/avatar.svg"
 icon-use-flower-shape: false   # true = foto em formato de flor 🌸
 links:
