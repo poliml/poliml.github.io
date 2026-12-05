@@ -1,6 +1,6 @@
 ---
 headless: true
 ---
-- 🎓 Computer Science · Uninter (1st semester)
+- 🎓 Computer Science student
 - 🔎 Interests: NLP, IR, ML, networking
 - 📍 Brazil

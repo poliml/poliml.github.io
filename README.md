@@ -72,7 +72,7 @@ Dicas de escrita:
 |---|---|
 | Título, menu, nome do autor | `hugo.yaml` |
 | Cores (temas prontos ou o seu "estudos") | `hugo.yaml` → `params.theme` e `data/custom_themes.yaml` |
-| Foto, links (GitHub, LinkedIn…) | `content/sidebar/_index.md` |
+| Foto, links (GitHub, RSS…) | `content/sidebar/_index.md` |
 | Bio e informações rápidas | `content/sidebar/bio.md` e `basic-info.md` |
 | Texto de boas-vindas | `content/welcome-header/_index.md` |
 | Página "About" | `content/about.md` |

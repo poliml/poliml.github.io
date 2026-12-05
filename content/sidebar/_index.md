@@ -7,8 +7,6 @@ icon-use-flower-shape: false   # true = foto em formato de flor 🌸
 links:
   - link: "https://github.com/poliml"
     name: "GitHub"
-  - link: "https://www.linkedin.com/in/SEU-PERFIL"
-    name: "LinkedIn"
   - link: "/index.xml"
     name: "RSS"
 ---
