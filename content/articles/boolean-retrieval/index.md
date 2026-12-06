@@ -46,6 +46,10 @@ The fix is to **store only the 1s**. That gives us the **standard inverted index
 
 Sorting the postings is the key design decision. It makes queries cheap, as the next section shows.
 
+Here is the index for our six documents. Type a query and see which postings it reads and which documents come back. Try `boolean AND index AND retrieval` too: you'll meet it again in the limitations section.
+
+{{< widget boolean >}}
+
 ## Answering a query by merging postings
 
 To compute `index AND retrieval`, walk both postings lists at the same time, one pointer per list:
@@ -53,6 +57,10 @@ To compute `index AND retrieval`, walk both postings lists at the same time, one
 ![Step-by-step intersection of the postings for "index" (2, 3, 6) and "retrieval" (1, 3, 6), giving the result {3, 6}.](intersection.svg)
 
 At each step, compare the two current doc IDs. If they are equal, the document is in both lists: add it to the result and advance both pointers. If they differ, advance the pointer with the **smaller** ID, since that document cannot appear in the other list.
+
+Try it with any two terms. Pick a pair where one list is much shorter than the other, and count the comparisons:
+
+{{< widget merge >}}
 
 Each pointer only moves forward, so intersecting lists of length $x$ and $y$ takes $O(x + y)$ steps. `OR` (union) and `AND NOT` (difference) are variations of the same merge.
 
@@ -117,6 +125,10 @@ The parameter $p$ controls how strict the operators are:
 Here are the iso-score curves for four example documents, A $(1, 1)$, B $(0.8, 0)$, C $(0.5, 0.5)$ and D $(0.2, 0.9)$:
 
 ![Six heatmaps of p-norm scores over the unit square, for OR and AND with p = 1, 2 and infinity, with documents A, B, C and D plotted on each.](p-norm.svg)
+
+Move your own document around and slide $p$ to see the curves change shape:
+
+{{< widget pnorm >}}
 
 | doc $(w_{index}, w_{retrieval})$ | OR, $p=1$ | OR, $p=2$ | OR, $p=\infty$ | AND, $p=1$ | AND, $p=2$ | AND, $p=\infty$ |
 |---|---|---|---|---|---|---|

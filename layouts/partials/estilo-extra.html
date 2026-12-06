@@ -64,3 +64,53 @@ footer.rodape p { background: var(--bg-color2); display: inline-block; padding: 
 /* listas de tarefas (- [ ] item) sem o marcador extra */
 li:has(> input[type="checkbox"]) { list-style: none; }
 </style>
+<style>
+/* ===== exemplos interativos (static/js/ir-widgets.js) ===== */
+.ir-widget { border: 2px solid var(--border-color); border-radius: .4em; background: var(--bg-color); padding: .9em 1em 1em; margin: 1.6em 0; box-shadow: var(--post-shadow-color) 4px 4px; font-size: 14px; }
+.ir-widget .w-head { font-weight: bold; color: var(--special-text-color); margin-bottom: .6em; }
+.ir-widget .w-head::before { content: "▶ "; color: var(--accent-color); }
+.ir-widget .w-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1em; align-items: start; }
+@media (max-width: 700px) { .ir-widget .w-grid { grid-template-columns: minmax(0, 1fr); } }
+.ir-widget .w-label { display: block; font-weight: bold; margin-bottom: .6em; }
+.ir-widget textarea, .ir-widget input[type=text], .ir-widget select { width: 100%; font: 14px/1.4 "JetBrains Mono", Consolas, monospace; padding: .45em .6em; border: 2px solid var(--outline-color); border-radius: .3em; background: var(--bg-color2); color: var(--text-color); margin-top: .25em; }
+.ir-widget select { width: auto; }
+.ir-widget textarea:focus, .ir-widget input:focus, .ir-widget select:focus, .ir-widget button:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 1px; }
+.ir-widget fieldset { border: 1px solid var(--outline-color); border-radius: .3em; margin: 0 0 .6em; padding: .3em .8em .5em; }
+.ir-widget fieldset label { margin-right: 1em; white-space: nowrap; cursor: pointer; }
+.ir-widget .w-buttons { display: flex; flex-wrap: wrap; gap: .4em; align-items: center; margin: .4em 0 .8em; }
+.ir-widget button { font: bold 13px Verdana, sans-serif; color: var(--link-color); background: var(--bg-color2); border: 2px solid var(--outline-color); border-radius: .3em; padding: .45em .8em; cursor: pointer; min-height: 36px; }
+.ir-widget button:hover { color: var(--accent-color); background: var(--select-color); border-color: var(--accent-color); }
+.ir-widget .w-table { border-collapse: collapse; margin: .6em 0; background: var(--bg-color2); width: 100%; display: table; }
+.ir-widget .w-table th, .ir-widget .w-table td { border: 1px solid var(--outline-color); padding: .3em .55em; text-align: left; vertical-align: top; }
+.ir-widget .w-table th { background: var(--bg-color); }
+.ir-widget .w-num { text-align: right; font-family: Consolas, monospace; }
+.ir-widget .w-doc { color: #5a6b7b; font-size: 12.5px; }
+.ir-widget .w-score { position: relative; min-width: 7em; }
+.ir-widget .w-score b { position: relative; }
+.ir-widget .w-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--select-color); }
+.ir-widget .w-hl { color: var(--accent-color); }
+.ir-widget .w-note { color: #5a6b7b; font-size: 12.5px; font-weight: normal; }
+.ir-widget .w-err { color: #c0392b; font-weight: bold; }
+.ir-widget .w-post { margin: .35em 0; }
+.ir-widget .w-chip { display: inline-block; min-width: 2em; text-align: center; padding: .1em .45em; margin: 0 .15em; border: 2px solid var(--outline-color); border-radius: .3em; background: var(--bg-color2); font-family: Consolas, monospace; }
+.ir-widget .w-chip.cur { border-color: var(--accent-color); background: var(--select-color); font-weight: bold; }
+.ir-widget .w-chip.done { opacity: .35; }
+.ir-widget .w-doclist { padding-left: 0; margin: .5em 0 0; }
+.ir-widget .w-doclist li { list-style: none; padding: .25em .5em; margin: .2em 0; border-radius: .3em; border: 1px solid transparent; }
+.ir-widget .w-doclist li.hit, .ir-widget tr.hit { background: var(--select-color); border-color: var(--accent-color); }
+.ir-widget .w-log { margin: .5em 0; padding-left: 1.6em; font-family: Consolas, monospace; font-size: 13px; }
+.ir-widget .w-log li { list-style: decimal; }
+.ir-widget .w-dict { margin-top: .6em; }
+.ir-widget .w-dict summary { cursor: pointer; font-weight: bold; color: var(--link-color); }
+.ir-widget .w-canvaswrap { position: relative; padding: 0 0 1.6em 1.6em; }
+.ir-widget canvas { width: 100%; max-width: 320px; aspect-ratio: 1; display: block; border: 2px solid var(--border-color); touch-action: none; cursor: crosshair; }
+.ir-widget .w-axis-x { font-size: 12px; position: absolute; bottom: 0; left: 1.6em; }
+.ir-widget .w-axis-y { font-size: 12px; position: absolute; left: 0; top: 0; writing-mode: vertical-rl; transform: rotate(180deg); }
+.ir-widget input[type=range] { width: 100%; accent-color: var(--accent-color); }
+</style>
+<style>
+/* no celular, o texto não pode ser mais largo que a tela: tabelas, código e fórmulas rolam dentro da caixa */
+#single-post > article { min-width: 0; }
+.conteudo pre, .conteudo .katex-display, .conteudo table { max-width: 100%; }
+.ir-widget .w-out, .ir-widget .w-dictbody { overflow-x: auto; }
+</style>

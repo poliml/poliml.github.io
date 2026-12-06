@@ -1,0 +1,7 @@
+{{- /* Exemplo interativo. Uso no Markdown: {{< widget tfidf >}}
+       Nomes disponíveis: tfidf, boolean, merge, pnorm (ver static/js/ir-widgets.js). */ -}}
+<div class="ir-widget" data-widget="{{ .Get 0 }}"><noscript>This interactive example needs JavaScript.</noscript></div>
+{{- if not (.Page.Store.Get "irWidgets") }}
+{{- .Page.Store.Set "irWidgets" true }}
+<script src="{{ "js/ir-widgets.js" | relURL }}" defer></script>
+{{- end }}

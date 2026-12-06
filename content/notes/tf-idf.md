@@ -183,6 +183,12 @@ d2 dropped from 2 to **0**. The nonsense document `the the the the` would also s
 
 Both d1 and d3 mention *cat*, but only d1 has the rare word *mat*, so it ranks three times higher.
 
+### Try it yourself
+
+Edit the documents or the query and switch the weighting. Things to try: query `the cat` with raw TF, then TF × IDF; press **Add "the the the the"**; press **Add "cat" × 10** and compare raw TF with log TF; try a one-word query like `cat` and see that IDF doesn't change the order.
+
+{{< widget tfidf >}}
+
 **Example 3: when IDF changes nothing.** Query `cat` (one term). d1 and d3 both get $1 \times 0.301$. Multiplying every document's score by the same IDF doesn't change their order. **IDF only matters when a query has two or more terms**, because its job is to decide which query term counts more.
 
 ## Common variants
